@@ -1,0 +1,32 @@
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { changeFilter, selectNameFilter } from '../../redux/filtersSlice';
+import styles from './SearchBox.module.css';
+
+const SearchBox = () => {
+  const dispatch = useDispatch();
+  const filter = useSelector(selectNameFilter);
+
+  const handleFilterChange = (e) => {
+    dispatch(changeFilter(e.target.value));
+  };
+
+  return (
+    <div className={styles.searchBox}>
+      <label htmlFor="search" className={styles.label}>
+        Find contacts by name
+      </label>
+      <input
+        type="text"
+        name="search"
+        id="search"
+        value={filter}
+        onChange={handleFilterChange}
+        className={styles.input}
+        placeholder="Search contacts..."
+      />
+    </div>
+  );
+};
+
+export default SearchBox;
